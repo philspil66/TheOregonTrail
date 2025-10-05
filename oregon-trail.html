@@ -18,18 +18,25 @@
             margin: 0;
             padding: 15px;
             min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        
+        .container {
             display: flex;
             flex-direction: row;
             align-items: flex-start;
-            font-family: 'Courier New', monospace;
-            gap: 25px;
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
         }
         
         .sidebar {
-            width: 500px;
+            flex: 1;
             color: #00FF00;
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 12px;
+            line-height: 1.4;
+            padding: 0 20px 0 0;
         }
         
         .sidebar h3 {
@@ -38,12 +45,13 @@
             margin: 0 0 10px 0;
             text-align: center;
             border-bottom: 1px solid #00FF00;
-            padding-bottom: 5px;
+            padding: 0 20px 5px 20px;
         }
         
         .sidebar p {
             margin: 8px 0;
             text-align: justify;
+            padding: 0 20px;
         }
         
         .sidebar .highlight {
@@ -52,10 +60,12 @@
         }
         
         .main-content {
+            flex: 0 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            flex: 1;
+            justify-content: center;
+            padding: 0;
         }
         
         /* Retro terminal screen */
@@ -66,9 +76,10 @@
             box-shadow: 
                 0 0 20px rgba(0, 0, 0, 0.8),
                 inset 0 0 10px rgba(0, 0, 0, 0.3);
-            max-width: 85vh;
-            width: 85vh;
-            height: 85vh;
+            width: 100%;
+            max-width: 800px;
+            height: 70vh;
+            min-height: 500px;
             display: flex;
             flex-direction: column;
             margin-top: 20px;
@@ -97,10 +108,25 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(transparent 50%, rgba(0, 255, 0, 0.02) 50%);
+            background: linear-gradient(transparent 50%, rgba(0, 255, 0, 0.03) 50%);
             background-size: 100% 2px;
             pointer-events: none;
+            z-index: 1;
         }
+        
+        /* Additional CRT effects */
+        .terminal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 255, 0, 0.01) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        
         
         /* Custom retro scrollbar */
         .terminal::-webkit-scrollbar {
@@ -172,10 +198,46 @@
             color: #00AA00;
             font-style: italic;
         }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-areas: "sidebar" "game";
+                gap: 20px;
+            }
+            
+            .sidebar {
+                max-width: 800px;
+                padding: 0;
+            }
+            
+            .computer-screen {
+                width: 100%;
+                max-width: 600px;
+                height: 60vh;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .sidebar {
+                font-size: 11px;
+            }
+            
+            .computer-screen {
+                height: 50vh;
+                min-height: 400px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="sidebar">
+    <div class="container">
+        <div class="sidebar">
         <h3>THE OREGON TRAIL HISTORY</h3>
         
         <p><span class="highlight">1971:</span> Don Rawitsch, Bill Heinemann, and Paul Dillenberger create the original game in just two weeks for 8th-grade history students at Jordan Junior High School in Minneapolis.</p>
@@ -199,6 +261,20 @@
         <p>Over <span class="highlight">65 million copies</span> of Oregon Trail games have been sold, and the series is in the World Video Game Hall of Fame.</p>
         
         <p><span class="highlight">Fun Fact:</span> The original game was deleted from the school's mainframe at semester's end - Rawitsch had to recreate it from printed code!</p>
+        
+        <h3>GAMEPLAY & HISTORICAL ACCURACY</h3>
+        
+        <p>Data on the Oregon Trail was collected from books and diaries and provided accurate information regarding the cost of goods, types of supplies to buy, and the frequency of disasters (i.e. bad weather occurs 20% of the time and injuries 5% of the time in the diaries, so they occur at the same rate in the game). The code also detects where the player is on the trail and adjust random events accordingly (i.e. it snows in the mountains and river disasters occur on the plains).</p>
+        
+        <p>Unlike the graphical version, the original version was text-based. Each turn, players would type their choice (stop, hunt, or continue; eat well, moderate, or poorly) and the game would load an event subroutine to let you know what kind of disaster occurred this turn. After making a choice in the event sequence, the game tallies up the results and continues until the player either dies or reaches Oregon.</p>
+        
+        <h3>2025 MODERN RECREATION</h3>
+        
+        <p>This reconstruction preserves the original game logic while adapting it for modern web browsers. The JavaScript implementation maintains the exact same probability distributions, event sequences, and mathematical formulas as the 1971 BASIC version.</p>
+        
+        <p>The web version features a <span class="highlight">retro terminal aesthetic</span> with CRT scan lines and authentic green-on-black styling. Interactive shooting mini-games use real-time timing, and the historical sidebar provides fascinating context about the game's educational legacy.</p>
+        
+        <p>Multiple platform ports are available: <span class="highlight">HP BASIC</span> (original), <span class="highlight">Commodore 64</span>, <span class="highlight">Sinclair Spectrum</span>, and this <span class="highlight">HTML5/JavaScript</span> version - each preserving the authentic gameplay experience across different computing eras.</p>
     </div>
     
     <div class="main-content">
@@ -215,6 +291,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
     
     <script>
